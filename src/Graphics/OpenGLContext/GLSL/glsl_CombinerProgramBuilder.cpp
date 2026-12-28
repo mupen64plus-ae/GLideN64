@@ -360,6 +360,7 @@ GLuint CombinerProgramBuilder::_createProgram(Combiner & _color,
 	const bool bUseLod = combinerInputs.usesLOD();
 	const bool bUseTextures = combinerInputs.usesTexture();
 	const bool bIsRect = _key.isRectKey();
+	const bool bIsDecal = _key.isDecalKey() && config.frameBufferEmulation.N64DepthCompare == Config::dcDisable;
 	const bool bUseHWLight = !bIsRect && // Rects not use lighting
 							 isHWLightingAllowed() &&
 							 combinerInputs.usesShadeColor();
@@ -383,6 +384,8 @@ GLuint CombinerProgramBuilder::_createProgram(Combiner & _color,
 		_writeFragmentHeaderNoise(ssShader);
 		_writeFragmentHeaderWriteDepth(ssShader);
 		_writeFragmentHeaderDepthCompare(ssShader);
+		if (bIsDecal)
+			_writeFragmentHeaderDecalDepth(ssShader);
 		_writeFragmentHeaderReadMSTex(ssShader);
 		_writeFragmentHeaderClampWrapMirrorEngine(ssShader);
 		if (bUseLod)
@@ -402,6 +405,8 @@ GLuint CombinerProgramBuilder::_createProgram(Combiner & _color,
 		_writeFragmentHeaderNoise(ssShader);
 		_writeFragmentHeaderWriteDepth(ssShader);
 		_writeFragmentHeaderDepthCompare(ssShader);
+		if (bIsDecal)
+			_writeFragmentHeaderDecalDepth(ssShader);
 	}
 
 	if (bUseHWLight)
@@ -412,6 +417,9 @@ GLuint CombinerProgramBuilder::_createProgram(Combiner & _color,
 		_writeFragmentMain2Cycle(ssShader);
 	else
 		_writeFragmentMain(ssShader);
+
+	if (bIsDecal)
+		_writeFragmentCallDecalDepth(ssShader);
 
 
 	if (CombinerProgramBuilder::s_cycleType <= G_CYC_2CYCLE)
@@ -492,6 +500,9 @@ GLuint CombinerProgramBuilder::_createProgram(Combiner & _color,
 	_writeShaderN64DepthCompare(ssShader);
 
 	_writeShaderN64DepthRender(ssShader);
+
+	if (bIsDecal)
+		_writeShaderDecalDepthCompare(ssShader);
 
 	const std::string strFragmentShader(ssShader.str());
 

@@ -543,6 +543,8 @@ bool ContextImpl::isSupported(graphics::SpecialFeatures _feature) const
 		return !m_glInfo.isGLES2;
 	case graphics::SpecialFeatures::N64DepthWithFbFetchDepth:
 		return m_glInfo.n64DepthWithFbFetch;
+	case graphics::SpecialFeatures::ArmFetchDepth:
+		return m_glInfo.isGLESX && m_glInfo.fetch_depth;
 	case graphics::SpecialFeatures::FramebufferFetchColor:
 		return m_glInfo.ext_fetch || m_glInfo.ext_fetch_arm;
 	case graphics::SpecialFeatures::TextureBarrier:
