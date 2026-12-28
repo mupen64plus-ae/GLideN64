@@ -16,6 +16,10 @@ using namespace moodycamel;
 
 namespace opengl {
 
+#if defined(EGL) && defined(OS_ANDROID)
+	struct NativeFenceState;
+#endif
+
 	class FunctionWrapper
 	{
 	private:
