@@ -204,6 +204,9 @@ namespace opengl {
 
 #if defined(OS_ANDROID)
 		static EGLClientBuffer ewrGetNativeClientBufferANDROID(const AHardwareBuffer *buffer);
+#ifdef EGL
+		static void ewrCreateNativeFenceFDAsync(std::shared_ptr<NativeFenceState> _state);
+#endif
 #endif
 
 #ifdef MUPENPLUSAPI

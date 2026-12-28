@@ -374,7 +374,10 @@ graphics::ColorBufferReader * ContextImpl::createColorBufferReader(CachedTexture
 {
 #if defined(EGL) && defined(OS_ANDROID)
 	if (m_glInfo.eglImage)
-		return new ColorBufferReaderWithEGLImage(_pTexture, m_cachedFunctions->getCachedBindTexture());
+		return new ColorBufferReaderWithEGLImage(_pTexture,
+			m_cachedFunctions->getCachedBindTexture(),
+			m_cachedFunctions->getCachedBindFramebuffer(),
+			m_glInfo);
 #endif
 
 	if (m_glInfo.bufferStorage && m_glInfo.renderer != Renderer::Intel)
