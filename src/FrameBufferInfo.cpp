@@ -100,7 +100,8 @@ namespace FBInfo {
 
 		u32 idx = 0;
 		DepthBuffer * pDepthBuffer = depthBufferList().getCurrent();
-		if (pDepthBuffer != nullptr) {
+		if (pDepthBuffer != nullptr && pDepthBuffer->m_address != 0 &&
+			pDepthBuffer->m_width != 0 && VI.real_height != 0) {
 			pFBInfo[idx].addr = pDepthBuffer->m_address;
 			pFBInfo[idx].width = pDepthBuffer->m_width;
 			pFBInfo[idx].height = VI.real_height;

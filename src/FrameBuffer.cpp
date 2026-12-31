@@ -1102,11 +1102,14 @@ void FrameBufferList::fillBufferInfo(void * _pinfo, u32 _size)
 
 	u32 idx = 0;
 	for (auto iter = m_list.begin(); iter != m_list.end(); ++iter) {
-		if (iter->m_width == VI.width && !iter->m_cfb && !iter->m_isDepthBuffer) {
+		if (iter->m_width == VI.width && !iter->m_cfb && !iter->m_isDepthBuffer &&
+			iter->m_startAddress != 0 && iter->m_width != 0 && iter->m_height != 0 &&
+			iter->m_size >= G_IM_SIZ_8b && iter->m_size <= G_IM_SIZ_32b) {
 			pInfo[idx].addr = iter->m_startAddress;
 			pInfo[idx].width = iter->m_width;
 			pInfo[idx].height = iter->m_height;
-			pInfo[idx++].size = iter->m_size;
+			// FrameBufferInfo.size is bytes per pixel (1, 2, or 4), whereas m_size is G_IM_SIZ_* (1, 2, or 3).
+			pInfo[idx++].size = 1u << (iter->m_size - 1u);
 			if (idx >= _size)
 				return;
 		}
