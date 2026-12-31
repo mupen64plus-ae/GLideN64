@@ -104,7 +104,16 @@ void RDRAMtoColorBuffer::addAddress(u32 _address, u32 _size)
 	// never reaches _copyFromRDRAM anyway, since copyFromRDRAM rejects
 	// anything below G_IM_SIZ_16b, so ignoring the write is the right answer.
 	const u32 pixelSize = 1 << m_pCurBuffer->m_size >> 1;
-	if (_size != pixelSize && (pixelSize == 0 || (_address%pixelSize) > 0))
+	if (pixelSize == 0)
+		return;
+	if (_size > pixelSize && (_address % pixelSize) == 0) {
+		for (u32 offset = 0; offset < _size; offset += pixelSize) {
+			m_vecAddress.push_back(_address + offset);
+		}
+		gDP.colorImage.changed = TRUE;
+		return;
+	}
+	if (_size != pixelSize && (_address % pixelSize) > 0)
 		return;
 	m_vecAddress.push_back(_address);
 	gDP.colorImage.changed = TRUE;
